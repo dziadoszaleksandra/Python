@@ -1,25 +1,25 @@
 #Zadanie 1
 
-ksiazki = [
-    {"tytul": "Władca Pierścieni", "autor": "J.R.R. Tolkien", "rok_wydania": 1954},
-    {"tytul": "Harry Potter i Kamień Filozoficzny", "autor": "J.K. Rowling", "rok_wydania": 1997},
-    {"tytul": "Duma i uprzedzenie", "autor": "Jane Austen", "rok_wydania": 1813},
-    {"tytul": "Rok 1984", "autor": "George Orwell", "rok_wydania": 1949},
-    {"tytul": "Zbrodnia i kara", "autor": "Fiodor Dostojewski", "rok_wydania": 1866},
-    {"tytul": "Mistrz i Małgorzata", "autor": "Michaił Bułhakow", "rok_wydania": 1967},
-    {"tytul": "Hobbit", "autor": "J.R.R. Tolkien", "rok_wydania": 1937},
-    {"tytul": "Sto lat samotności", "autor": "Gabriel García Márquez", "rok_wydania": 1967},
-    {"tytul": "Imię róży", "autor": "Umberto Eco", "rok_wydania": 1980},
-    {"tytul": "Solaris", "autor": "Stanisław Lem", "rok_wydania": 1961},
-]
+def zmien_wartosc(arg):
+    if isinstance(arg, list):
+        print("Wewnątrz funkcji: wykryto listę, zmieniam pierwszy element na 'kalafior'")
+        arg[0] = 'kalafior'
+    elif isinstance(arg, int):
+        print("Wewnątrz funkcji: wykryto liczbę całkowitą, przypisuję nową wartość 65482652")
+        arg = 65482652
+    return arg
 
-posortowane = sorted(ksiazki, key=lambda k: k["rok_wydania"])
-po_2000 = list(filter(lambda k: k["rok_wydania"] > 2000, ksiazki))
-tytuly = list(map(lambda k: k["tytul"], ksiazki))
+print(" Lista 1 (niemutowalna)")
+liczba = 10
+print("Przed funkcją:", liczba)
+zmien_wartosc(liczba)
+print("Po funkcji:", liczba)
 
-print(posortowane)
-print(po_2000)
-print(tytuly)
+print("\n Lista 2 (mutowalna)")
+lista = ["marchew", "ziemniak", "ogórek"]
+print("Przed funkcją:", lista)
+zmien_wartosc(lista)
+print("Po funkcji:", lista)
 
-
-
+#Liczby (typ niemutowalny) nie zmieniają się poza funkcją.
+#Listy (typ mutowalny) zostają zmodyfikowane także poza funkcją.
