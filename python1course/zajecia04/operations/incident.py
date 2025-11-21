@@ -1,10 +1,43 @@
-class Incident:
-    def __init__(self, id, description):
-        self.id = id
-        self.description = description
+from datetime import datetime
 
-    def __repr__(self):
-        return f"Incident(id={self.id!r}, description={self.description!r})"
+class Incident:
+    _slots_ = ("id", "description", "priority", "reporter_name", "reporter_phone", "status", "reported_at")
+    __max_id = 0
+    PRIORITIES = {"low", "medium", "high", "critical"}
+    STATUSES = {"reported", "assigned", "in_progress", "resolved"}
+
+    def __init__(self, description, priority="low", reporter_name="", reporter_phone=""):
+        self.id = self.get_next_id()
+        self.description = description
+        self.priority = priority if self.validate_priority(priority) else "low"
+        self.reporter_name = reporter_name
+        self.reporter_phone = reporter_phone
+        self.status = "reported"
+        self.reported_at = datetime.now()
+
+    @classmethod
+    def get_next_id(cls):
+        cls.__max_id += 1
+        return cls.__max_id
+
+    @classmethod
+    def reset_id_counter(cls):
+        cls.__max_id = 0
+
+    @staticmethod
+    def validate_priority(priority):
+        return priority in Incident.PRIORITIES
+
+    def get_age_in_minutes(self):
+        delta = datetime.now() - self.reported_at
+        return int(delta.total_seconds() / 60)
+
+    def update_status(self, new_status):
+        if new_status in self.STATUSES:
+            self.status = new_status
 
     def __str__(self):
-        return f"Incident {self.id}: {self.description}"
+        return f"Incident {self.id}: {self.description}, Priority: {self.priority}, Status: {self.status}, Reporter: {self.reporter_name}, Phone: {self.reporter_phone}"
+
+    def __repr__(self):
+        return f"Incident('{self.description}', priority='{self.priority}', reporter_name='{self.reporter_name}', reporter_phone='{self.reporter_phone}')"
