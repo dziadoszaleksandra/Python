@@ -1,12 +1,22 @@
 from datetime import datetime
 
 class Incident:
-    _slots_ = ("id", "description", "priority", "reporter_name", "reporter_phone", "status", "reported_at")
+    __slots__ = (
+        "id",
+        "description",
+        "priority",
+        "reporter_name",
+        "reporter_phone",
+        "status",
+        "reported_at",
+        "location"
+    )
     __max_id = 0
+
     PRIORITIES = {"low", "medium", "high", "critical"}
     STATUSES = {"reported", "assigned", "in_progress", "resolved"}
 
-    def __init__(self, description, priority="low", reporter_name="", reporter_phone=""):
+    def __init__(self, description, priority="low", reporter_name="", reporter_phone="", location=(0, 0)):
         self.id = self.get_next_id()
         self.description = description
         self.priority = priority if self.validate_priority(priority) else "low"
@@ -14,6 +24,7 @@ class Incident:
         self.reporter_phone = reporter_phone
         self.status = "reported"
         self.reported_at = datetime.now()
+        self.location = location
 
     @classmethod
     def get_next_id(cls):
@@ -37,7 +48,15 @@ class Incident:
             self.status = new_status
 
     def __str__(self):
-        return f"Incident {self.id}: {self.description}, Priority: {self.priority}, Status: {self.status}, Reporter: {self.reporter_name}, Phone: {self.reporter_phone}"
+        return (
+            f"Incident {self.id}: {self.description}, Priority: {self.priority}, "
+            f"Status: {self.status}, Reporter: {self.reporter_name}, "
+            f"Phone: {self.reporter_phone}, Location: {self.location}"
+        )
 
     def __repr__(self):
-        return f"Incident('{self.description}', priority='{self.priority}', reporter_name='{self.reporter_name}', reporter_phone='{self.reporter_phone}')"
+        return (
+            f"Incident('{self.description}', priority='{self.priority}', "
+            f"reporter_name='{self.reporter_name}', reporter_phone='{self.reporter_phone}', "
+            f"location={self.location})"
+        )

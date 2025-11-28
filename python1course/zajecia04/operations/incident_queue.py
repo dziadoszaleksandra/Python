@@ -36,24 +36,24 @@ class IncidentQueue:
 
     def __add__(self, other):
         if isinstance(other, Incident):
-            new__queue = IncidentQueue()
-            new__queue.__queue = self.__queue[:]
-            new__queue += other
-            return new__queue
+            new_queue = IncidentQueue()
+            new_queue.__queue = self.__queue[:]
+            new_queue.__queue.append(other)
+            return new_queue
         return NotImplemented
 
     def __radd__(self, other):
         if isinstance(other, Incident):
-            new__queue = IncidentQueue()
-            new__queue += other
-            new__queue.__queue += self.__queue
-            return new__queue
+            new_queue = IncidentQueue()
+            new_queue.__queue = [other] + self.__queue[:]
+            return new_queue
         return NotImplemented
 
     def __iadd__(self, other):
         if isinstance(other, Incident):
             self.__queue.append(other)
-        return self
+            return self
+        return NotImplemented
 
     def __call__(self, id):
         for incident in self.__queue:

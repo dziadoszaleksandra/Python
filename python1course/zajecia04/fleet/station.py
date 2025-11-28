@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
-from .ambulance import Ambulance
-from ..personnel.driver import Driver
-from ..personnel.employee import Employee
+from fleet.ambulance import Ambulance
+from personnel.driver import Driver
+from personnel.employee import Employee
 import math
 
 class BaseStation(ABC):
@@ -44,3 +44,4 @@ class Station(BaseStation):
 
     def get_station_info(self):
         return f"Station {self.id}: Location {self.location}, Ambulance {self.ambulance.id}, Driver {self.driver.employee_id}, Employee {self.employee.employee_id}"
+
