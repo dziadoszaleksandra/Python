@@ -1,6 +1,6 @@
-from fibonacci.fibonacci_iterator import FibonacciIterator
-from generatory.days_generator import days_of_week_generator
-from file_lock.file_lock import FileLock
+from python1course.zaj05.fibonacci.fibonacci_iterator import FibonacciIterator
+from python1course.zaj05.generatory.days_generator import days_of_week_generator
+from python1course.zaj05.file_lock.file_lock import FileLock
 from pathlib import Path
 
 print("FIBONACCI ITERATOR")
