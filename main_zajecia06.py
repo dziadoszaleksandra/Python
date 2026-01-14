@@ -1,5 +1,5 @@
-from dekorator import zmierz_czas
-from cinema import CinemaHall, NoFreeSeatsError, SeatOccupiedError, UserAlreadyHasReservationError, InvalidCancellationError
+from python1course.zaj06.dekorator import zmierz_czas
+from python1course.zaj06.cinema import CinemaHall, NoFreeSeatsError, SeatOccupiedError, UserAlreadyHasReservationError, InvalidCancellationError
 
 @zmierz_czas(unit='seconds')
 def testowa_funkcja(n):

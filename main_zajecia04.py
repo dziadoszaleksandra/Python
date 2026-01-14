@@ -1,6 +1,6 @@
-from python1course.zajecia04.fleet.ambulance import Ambulance
-from python1course.zajecia04.operations import *
-from python1course.zajecia04.personnel import *
+from python1course.zaj04.fleet.ambulance import Ambulance
+from python1course.zaj04.operations import *
+from python1course.zaj04.personnel import *
 
 
 def run_application():
