@@ -1,0 +1,28 @@
+line-length = 88
+
+[lint]
+# Ignorowane reguły (star imports)
+ignore = ["F403", "F405"]
+
+# Wybrane reguły
+select = [
+    "E",     # pycodestyle errors
+    "W",     # pycodestyle warnings
+    "F",     # pyflakes
+    "I",     # isort
+    "B",     # flake8-bugbear
+    "C4",    # flake8-comprehensions
+    "UP",    # pyupgrade
+    "ARG",   # flake8-unused-arguments
+    "SIM",   # flake8-simplify
+    "TCH",   # flake8-type-checking
+    "PTH",   # flake8-use-pathlib
+    "RUF",   # ruff-specific rules
+]
+
+[lint.isort]
+known-first-party = ["python1course"]
+
+[lint.flake8-type-checking]
+runtime-evaluated-base-classes = ["abc.ABC"]
+runtime-evaluated-decorators = []

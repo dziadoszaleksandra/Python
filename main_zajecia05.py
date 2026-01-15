@@ -1,7 +1,8 @@
-from python1course.zaj05.fibonacci.fibonacci_iterator import FibonacciIterator
-from python1course.zaj05.generatory.days_generator import days_of_week_generator
-from python1course.zaj05.file_lock.file_lock import FileLock
 from pathlib import Path
+
+from python1course.zaj05.fibonacci.fibonacci_iterator import FibonacciIterator
+from python1course.zaj05.file_lock.file_lock import FileLock
+from python1course.zaj05.generatory.days_generator import days_of_week_generator
 
 print("FIBONACCI ITERATOR")
 for number in FibonacciIterator(10):

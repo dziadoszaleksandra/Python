@@ -1,6 +1,7 @@
 import logging
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
+
 
 def get_logger(
     name: str,
@@ -30,8 +31,7 @@ def get_logger(
     log_dir.mkdir(exist_ok=True)
     date_str = datetime.now().strftime("%Y%m%d")
     file_handler = logging.FileHandler(
-        log_dir / f"app_{date_str}.log",
-        encoding="utf-8"
+        log_dir / f"app_{date_str}.log", encoding="utf-8"
     )
     file_handler.setLevel(logging.DEBUG)
     file_handler.setFormatter(formatter)

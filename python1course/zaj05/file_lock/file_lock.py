@@ -1,6 +1,7 @@
 import time
 from pathlib import Path
 
+
 class FileLock:
     def __init__(self, filepath, timeout=10):
         self.filepath = Path(filepath)

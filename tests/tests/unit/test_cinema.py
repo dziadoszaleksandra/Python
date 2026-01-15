@@ -1,10 +1,8 @@
 import pytest
 from zajecia06.cinema import (
     CinemaHall,
-    SeatOccupiedError,
-    UserAlreadyHasReservationError,
     InvalidCancellationError,
-    NoFreeSeatsError,
+    UserAlreadyHasReservationError,
 )
 
 

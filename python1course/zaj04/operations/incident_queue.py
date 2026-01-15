@@ -1,5 +1,6 @@
 from .incident import Incident
 
+
 class IncidentQueue:
     def __init__(self):
         self.__queue = []
@@ -30,7 +31,12 @@ class IncidentQueue:
 
     def __str__(self):
         if len(self):
-            return "\n".join([f"{' ' * (4 * idx)}{incident}" for idx, incident in enumerate(self.__queue)])
+            return "\n".join(
+                [
+                    f"{' ' * (4 * idx)}{incident}"
+                    for idx, incident in enumerate(self.__queue)
+                ]
+            )
         else:
             return "Empty queue"
 

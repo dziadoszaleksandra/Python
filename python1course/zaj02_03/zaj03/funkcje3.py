@@ -1,4 +1,5 @@
-#Zadanie 2
+# Zadanie 2
+
 
 def oblicz_srednia_ocen(*oceny, wagi=None):
     if not oceny:
@@ -10,7 +11,7 @@ def oblicz_srednia_ocen(*oceny, wagi=None):
         suma_wazona = 0
         suma_wag = 0
         for ocena in oceny:
-            waga = wagi.get(ocena, 1) 
+            waga = wagi.get(ocena, 1)
             suma_wazona += ocena * waga
             suma_wag += waga
         return suma_wazona / suma_wag

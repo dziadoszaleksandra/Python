@@ -1,21 +1,30 @@
+from python1course.zaj06.cinema import (
+    CinemaHall,
+    InvalidCancellationError,
+    NoFreeSeatsError,
+    SeatOccupiedError,
+    UserAlreadyHasReservationError,
+)
 from python1course.zaj06.dekorator import zmierz_czas
-from python1course.zaj06.cinema import CinemaHall, NoFreeSeatsError, SeatOccupiedError, UserAlreadyHasReservationError, InvalidCancellationError
 
-@zmierz_czas(unit='seconds')
+
+@zmierz_czas(unit="seconds")
 def testowa_funkcja(n):
     suma = 0
     for i in range(n):
         suma += i
     return suma
 
+
 class CinemaWithTimer(CinemaHall):
-    @zmierz_czas(unit='microseconds')
+    @zmierz_czas(unit="microseconds")
     def reserve(self, seat=None, user=None):
         return super().reserve(seat, user)
 
-    @zmierz_czas(unit='microseconds')
+    @zmierz_czas(unit="microseconds")
     def cancel(self, seat, user):
         return super().cancel(seat, user)
+
 
 def main():
     print(testowa_funkcja(1000000))
@@ -34,7 +43,12 @@ def main():
             seat = seat if seat else None
             try:
                 sala.reserve(seat, user)
-            except (NoFreeSeatsError, SeatOccupiedError, UserAlreadyHasReservationError, ValueError) as e:
+            except (
+                NoFreeSeatsError,
+                SeatOccupiedError,
+                UserAlreadyHasReservationError,
+                ValueError,
+            ) as e:
                 print(f"Błąd rezerwacji: {e}")
 
         elif choice == "2":
@@ -50,6 +64,7 @@ def main():
             break
         else:
             print("Nieprawidłowa opcja.")
+
 
 if __name__ == "__main__":
     main()

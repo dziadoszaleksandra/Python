@@ -1,6 +1,6 @@
-#Przypisania
+# Przypisania
 
-dane = (2024, 'Python', 3.8)
+dane = (2024, "Python", 3.8)
 rok, jezyk, wersja = dane
 print("Rok:", rok)
 print("Język:", jezyk)
@@ -12,13 +12,13 @@ print("Pierwsza ocena:", pierwsza)
 print("Środkowe oceny:", srodek)
 print("Ostatnia ocena:", ostatnia)
 
-info = ('Jan', 'Kowalski', 30, 'Polska', 'programista')
+info = ("Jan", "Kowalski", 30, "Polska", "programista")
 imie, nazwisko, *_, zawod = info
 print("Imię:", imie)
 print("Nazwisko:", nazwisko)
 print("Zawód:", zawod)
 
-dane = (2024, ['Python', 3.8, ('Stabilna', 'Wersja')])
+dane = (2024, ["Python", 3.8, ("Stabilna", "Wersja")])
 rok, [jezyk, wersja, (opis1, opis2)] = dane
 opis = opis1 + " " + opis2
 print("Rok:", rok)
@@ -27,17 +27,17 @@ print("Wersja:", wersja)
 print("Opis:", opis)
 
 
-#Przypisania z wieloma celami i współdzielone referencje
+# Przypisania z wieloma celami i współdzielone referencje
 
 a = b = [1, 2, 3]
-b[0] = 'zmieniono'
+b[0] = "zmieniono"
 print("Lista a:", a)
 print("Lista b:", b)
 print("Obie zmienne wskazują na ten sam obiekt w pamięci.")
 print("Listy są obiektami mutowalnymi, można je modyfikować w miejscu.")
 
-c = list(a)  
-c[0] = 'nowa wartość'
+c = list(a)
+c[0] = "nowa wartość"
 print("Lista a:", a)
 print("Lista b:", b)
 print("Lista c:", c)
@@ -51,7 +51,7 @@ print("Liczby całkowite są obiektami niemutowalnymi.")
 print("Zmiana y tworzy nowy obiekt, więc x pozostaje niezmieniony.")
 
 
-#Przypisania rozszerzone i współdzielone referencje
+# Przypisania rozszerzone i współdzielone referencje
 
 K = [1, 2]
 L = K
@@ -65,6 +65,9 @@ print("L =", L)
 print("M =", M)
 print("N =", N)
 
-print("Operator + tworzy nowy obiekt (K i L przestają wskazywać na ten sam).'K = K + [3, 4]' tworzy nową listę, więc 'L' nie ulega zmianie. ")
-print("Operator += modyfikuje istniejącą listę (M i N nadal wskazują na ten sam obiekt). 'M += [3, 4]' modyfikuje istniejącą listę, więc 'N' też się zmienia (ta sama referencja)")
-
+print(
+    "Operator + tworzy nowy obiekt (K i L przestają wskazywać na ten sam).'K = K + [3, 4]' tworzy nową listę, więc 'L' nie ulega zmianie. "
+)
+print(
+    "Operator += modyfikuje istniejącą listę (M i N nadal wskazują na ten sam obiekt). 'M += [3, 4]' modyfikuje istniejącą listę, więc 'N' też się zmienia (ta sama referencja)"
+)

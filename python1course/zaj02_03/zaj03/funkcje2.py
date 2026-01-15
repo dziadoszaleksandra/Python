@@ -1,9 +1,13 @@
-#Zadanie 1
+# Zadanie 1
+
 
 def zamowienie_produktu(nazwa_produktu, *, cena, ilosc=1):
     wartosc = cena * ilosc
-    tekst = f"Zamówienie: {nazwa_produktu}, ilość: {ilosc}, łączna cena: {wartosc:.2f} zł"
+    tekst = (
+        f"Zamówienie: {nazwa_produktu}, ilość: {ilosc}, łączna cena: {wartosc:.2f} zł"
+    )
     return tekst, wartosc
+
 
 zamowienia = []
 zamowienia.append(zamowienie_produktu("Jabłka", cena=3.5, ilosc=4))

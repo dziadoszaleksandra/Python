@@ -1,7 +1,15 @@
 from .employee import Employee
 
+
 class Driver(Employee):
-    def __init__(self, first_name: str, last_name: str, salary: float, license_number: str, qualifications: list):
+    def __init__(
+        self,
+        first_name: str,
+        last_name: str,
+        salary: float,
+        license_number: str,
+        qualifications: list,
+    ):
         super().__init__(first_name, last_name, salary)
         self.license_number = license_number
         self.qualifications = qualifications

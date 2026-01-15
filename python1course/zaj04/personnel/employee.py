@@ -17,7 +17,9 @@ class Employee:
         cls.__max_id = 0
 
     def display_info(self):
-        print(f"Employee ID: {self.employee_id}, Name: {self.first_name} {self.last_name}, Salary: {self.salary}")
+        print(
+            f"Employee ID: {self.employee_id}, Name: {self.first_name} {self.last_name}, Salary: {self.salary}"
+        )
 
     def update_salary(self, new_salary: float):
         self.salary = new_salary

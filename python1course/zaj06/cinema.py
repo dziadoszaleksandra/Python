@@ -18,9 +18,7 @@ class UserAlreadyHasReservationError(Exception):
 class CinemaHall:
     def __init__(self, rows="ABC", seats_per_row=5):
         self.seats = {
-            f"{row}{num}": None
-            for row in rows
-            for num in range(1, seats_per_row + 1)
+            f"{row}{num}": None for row in rows for num in range(1, seats_per_row + 1)
         }
         logger.debug(f"Utworzono salę kinową ({len(self.seats)} miejsc)")
 
@@ -53,9 +51,7 @@ class CinemaHall:
 
         if self.seats[seat] is None:
             logger.warning(f"Miejsce {seat} nie jest zarezerwowane")
-            raise SeatNotReservedError(
-                f"Miejsce {seat} nie jest zarezerwowane."
-            )
+            raise SeatNotReservedError(f"Miejsce {seat} nie jest zarezerwowane.")
 
         user = self.seats[seat]
         self.seats[seat] = None

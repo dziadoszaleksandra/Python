@@ -1,7 +1,7 @@
-from .incident_queue import IncidentQueue
-from .incident import Incident
 from fleet.station import Station
-from fleet.ambulance import Ambulance
+
+from .incident import Incident
+from .incident_queue import IncidentQueue
 
 
 class IncidentManager:
@@ -26,7 +26,9 @@ class IncidentManager:
     @staticmethod
     def calculate_priority_score(incident: Incident):
         priority_map = {"low": 1, "medium": 2, "high": 3, "critical": 4}
-        return priority_map.get(incident.priority, 0) * (incident.get_age_in_minutes() + 1)
+        return priority_map.get(incident.priority, 0) * (
+            incident.get_age_in_minutes() + 1
+        )
 
     def get_available_ambulances(self):
         ambulances = []
@@ -42,9 +44,8 @@ class IncidentManager:
         total = len(self.incidents)
         if total == 0:
             return {"total_incidents": 0, "avg_response_time": 0}
-        total_minutes = sum(incident.get_age_in_minutes() for incident in self.incidents)
+        total_minutes = sum(
+            incident.get_age_in_minutes() for incident in self.incidents
+        )
         avg_time = total_minutes / total
-        return {
-            "total_incidents": total,
-            "avg_response_time": avg_time
-        }
+        return {"total_incidents": total, "avg_response_time": avg_time}

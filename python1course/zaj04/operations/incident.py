@@ -1,5 +1,6 @@
 from datetime import datetime
 
+
 class Incident:
     __slots__ = (
         "id",
@@ -9,14 +10,21 @@ class Incident:
         "reporter_phone",
         "status",
         "reported_at",
-        "location"
+        "location",
     )
     __max_id = 0
 
     PRIORITIES = {"low", "medium", "high", "critical"}
     STATUSES = {"reported", "assigned", "in_progress", "resolved"}
 
-    def __init__(self, description, priority="low", reporter_name="", reporter_phone="", location=(0, 0)):
+    def __init__(
+        self,
+        description,
+        priority="low",
+        reporter_name="",
+        reporter_phone="",
+        location=(0, 0),
+    ):
         self.id = self.get_next_id()
         self.description = description
         self.priority = priority if self.validate_priority(priority) else "low"
