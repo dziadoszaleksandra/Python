@@ -1,5 +1,5 @@
 import pytest
-from zajecia06.cinema import CinemaHall
+from python1course.zaj06.cinema import CinemaHall
 
 
 @pytest.fixture

@@ -3,14 +3,14 @@ from datetime import datetime
 
 class Incident:
     __slots__ = (
-        "id",
         "description",
+        "id",
+        "location",
         "priority",
+        "reported_at",
         "reporter_name",
         "reporter_phone",
         "status",
-        "reported_at",
-        "location",
     )
     __max_id = 0
 

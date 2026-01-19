@@ -13,7 +13,7 @@
 version: 1
 metadata:
   content_hash:
-    win-64: c24dcf25b35d6db017ba85b45bca1fbba217a5536acf09e5ea62064955ccc30f
+    win-64: dbe0c38316033cb7f152e537154efe17d7d7294d968a5ea919e911f8b8225c6a
   channels:
   - url: conda-forge
     used_env_vars: []
@@ -96,16 +96,16 @@ package:
   category: main
   optional: false
 - name: async-lru
-  version: 2.0.5
+  version: 2.1.0
   manager: conda
   platform: win-64
   dependencies:
     python: ''
     typing_extensions: '>=4.0.0'
-  url: https://conda.anaconda.org/conda-forge/noarch/async-lru-2.0.5-pyh29332c3_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/async-lru-2.1.0-pyhcf101f3_0.conda
   hash:
-    md5: d9d0f99095a9bb7e3641bca8c6ad2ac7
-    sha256: 3b7233041e462d9eeb93ea1dfe7b18aca9c358832517072054bb8761df0c324b
+    md5: 04d2e5fba67e5a1ecec8e25d6c769004
+    sha256: fb09cb9bfe4da1586d0ad3bf80bb65e70acfd5fe0f76df384250a1c0587d6acc
   category: main
   optional: false
 - name: attrs
@@ -923,16 +923,16 @@ package:
   category: main
   optional: false
 - name: jupyter_server_terminals
-  version: 0.5.3
+  version: 0.5.4
   manager: conda
   platform: win-64
   dependencies:
-    python: '>=3.9'
+    python: ''
     terminado: '>=0.8.3'
-  url: https://conda.anaconda.org/conda-forge/noarch/jupyter_server_terminals-0.5.3-pyhd8ed1ab_1.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/jupyter_server_terminals-0.5.4-pyhcf101f3_0.conda
   hash:
-    md5: 2d983ff1b82a1ccb6f2e9d8784bdd6bd
-    sha256: 0890fc79422191bc29edf17d7b42cff44ba254aa225d31eb30819f8772b775b8
+    md5: 7b8bace4943e0dc345fc45938826f2b8
+    sha256: 5eda79ed9f53f590031d29346abd183051263227dd9ee667b5ca1133ce297654
   category: main
   optional: false
 - name: jupyterlab
@@ -1128,17 +1128,17 @@ package:
   category: main
   optional: false
 - name: liblzma
-  version: 5.8.1
+  version: 5.8.2
   manager: conda
   platform: win-64
   dependencies:
     ucrt: '>=10.0.20348.0'
-    vc: '>=14.2,<15'
-    vc14_runtime: '>=14.29.30139'
-  url: https://conda.anaconda.org/conda-forge/win-64/liblzma-5.8.1-h2466b09_2.conda
+    vc: '>=14.3,<15'
+    vc14_runtime: '>=14.44.35208'
+  url: https://conda.anaconda.org/conda-forge/win-64/liblzma-5.8.2-hfd05255_0.conda
   hash:
-    md5: c15148b2e18da456f5108ccb5e411446
-    sha256: 55764956eb9179b98de7cc0e55696f2eff8f7b83fc3ebff5e696ca358bca28cc
+    md5: ba0bfd4c3cf73f299ffe46ff0eaeb8e3
+    sha256: f25bf293f550c8ed2e0c7145eb404324611cfccff37660869d97abf526eb957c
   category: main
   optional: false
 - name: libsodium
@@ -1928,7 +1928,7 @@ package:
   category: main
   optional: false
 - name: ruff
-  version: 0.14.11
+  version: 0.14.13
   manager: conda
   platform: win-64
   dependencies:
@@ -1936,10 +1936,10 @@ package:
     ucrt: '>=10.0.20348.0'
     vc: '>=14.3,<15'
     vc14_runtime: '>=14.44.35208'
-  url: https://conda.anaconda.org/conda-forge/win-64/ruff-0.14.11-h37e10c4_0.conda
+  url: https://conda.anaconda.org/conda-forge/win-64/ruff-0.14.13-h37e10c4_0.conda
   hash:
-    md5: 36a7142884f26724a3d33b2f80d13c2d
-    sha256: 86181b96eb46ca085c721c66a9e961e8646917fff6469f0836e90371a793ea27
+    md5: 60eb6366deb0898dab59b993b55466af
+    sha256: 9e6de345d3d482c477f0ab647b80acda8bbe9259fc706f5fc58abc505760ad6f
   category: main
   optional: false
 - name: send2trash
@@ -1993,15 +1993,15 @@ package:
   category: main
   optional: false
 - name: soupsieve
-  version: 2.8.1
+  version: 2.8.2
   manager: conda
   platform: win-64
   dependencies:
     python: '>=3.10'
-  url: https://conda.anaconda.org/conda-forge/noarch/soupsieve-2.8.1-pyhd8ed1ab_0.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/soupsieve-2.8.2-pyhd8ed1ab_0.conda
   hash:
-    md5: 7de28c27fe620a4f7dbfaea137c6232b
-    sha256: 4ba9b8c45862e54d05ed9a04cc6aab5a17756ab9865f57cbf2836e47144153d2
+    md5: fcbe3971b6017792e9b24ff451daa7f5
+    sha256: aacc87d88795ef887b89fe9401d1092312c43371d1ba92340d8924da1a982b6a
   category: main
   optional: false
 - name: stack_data
@@ -2423,5 +2423,28 @@ package:
   hash:
     md5: 053b84beec00b71ea8ff7a4f84b55207
     sha256: 368d8628424966fd8f9c8018326a9c779e06913dd39e646cf331226acc90e5b2
+  category: main
+  optional: false
+- name: build
+  version: 1.4.0
+  manager: pip
+  platform: win-64
+  dependencies:
+    colorama: '*'
+    packaging: '>=24.0'
+    pyproject-hooks: '*'
+  url: https://files.pythonhosted.org/packages/c5/0d/84a4380f930db0010168e0aa7b7a8fed9ba1835a8fbb1472bc6d0201d529/build-1.4.0-py3-none-any.whl
+  hash:
+    sha256: 6a07c1b8eb6f2b311b96fcbdbce5dab5fe637ffda0fd83c9cac622e927501596
+  category: main
+  optional: false
+- name: pyproject-hooks
+  version: 1.2.0
+  manager: pip
+  platform: win-64
+  dependencies: {}
+  url: https://files.pythonhosted.org/packages/bd/24/12818598c362d7f300f18e74db45963dbcb85150324092410c8b49405e42/pyproject_hooks-1.2.0-py3-none-any.whl
+  hash:
+    sha256: 9e5c6bfa8dcc30091c74b0cf803c81fdd29d94f01992a7707bc97babb1141913
   category: main
   optional: false

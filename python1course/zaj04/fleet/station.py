@@ -1,9 +1,9 @@
 import math
 from abc import ABC, abstractmethod
 
-from fleet.ambulance import Ambulance
-from personnel.driver import Driver
-from personnel.employee import Employee
+from ..personnel.driver import Driver
+from ..personnel.employee import Employee
+from .ambulance import Ambulance
 
 
 class BaseStation(ABC):

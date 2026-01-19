@@ -8,3 +8,6 @@ dependencies:
   - pytest
   - ruff
   - pre-commit
+  - pip
+  - pip:
+      - build

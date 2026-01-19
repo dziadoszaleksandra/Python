@@ -1,5 +1,5 @@
 import pytest
-from zajecia06.cinema import CinemaHall, InvalidCancellationError
+from python1course.zaj06.cinema import CinemaHall, InvalidCancellationError
 
 
 def test_full_reservation_workflow():

@@ -1,8 +1,10 @@
 import pytest
-from zajecia06.cinema import (
+from python1course.zaj06.cinema import (
     CinemaHall,
     InvalidCancellationError,
     UserAlreadyHasReservationError,
+    SeatNotFoundError,
+    SeatOccupiedError,
 )
 
 
@@ -36,15 +38,18 @@ def test_cancel_wrong_user():
 @pytest.mark.parametrize(
     "seat,user,exception",
     [
-        ("A1", "Jan", None),
-        ("A1", "Anna", None),
-        ("Z9", "Jan", ValueError),
+        # A1 jest zajęte przez Piotra (w setupie poniżej), więc Jan rezerwuje B1 (sukces)
+        ("B1", "Jan", None),
+        # Anna próbuje zająć A1, które ma Piotr -> Oczekujemy błędu SeatOccupiedError
+        ("A1", "Anna", SeatOccupiedError),
+        # Jan próbuje zająć nieistniejące miejsce -> Oczekujemy SeatNotFoundError
+        ("Z9", "Jan", SeatNotFoundError),
     ],
     ids=["valid_seat", "overwrite_seat", "invalid_seat"],
 )
 def test_reservation_parametrized(seat, user, exception):
     hall = CinemaHall()
-    hall.reserve("A1", "Piotr")
+    hall.reserve("A1", "Piotr")  # Warunek wstępny: Piotr zajmuje A1
 
     if exception:
         with pytest.raises(exception):

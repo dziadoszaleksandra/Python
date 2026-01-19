@@ -3,7 +3,7 @@
 
 def polynomial_calculator(x, *args, **kwargs):
     precyzja = kwargs.get("precyzja", 2)
-    dziedzina = kwargs.get("dziedzina", None)
+    dziedzina = kwargs.get("dziedzina")
 
     if dziedzina is not None:
         if "min" in dziedzina and x < dziedzina["min"]:
