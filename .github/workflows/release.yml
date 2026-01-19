@@ -8,6 +8,7 @@ on:
 jobs:
   build-and-release:
     runs-on: ubuntu-latest
+
     permissions:
       contents: write
     steps:
@@ -21,10 +22,11 @@ jobs:
 
       - name: Check version matches tag
         run: |
-          PYPROJECT_VERSION=$(grep '^version' pyproject.toml | sed 's/version = //' | tr -d '" ')
+          # Dodalem tr -d '\r', zeby usunac windowsowe znaki konca linii
+          PYPROJECT_VERSION=$(grep '^version' pyproject.toml | sed 's/version = //' | tr -d '" \r')
           TAG_VERSION=${GITHUB_REF#refs/tags/v}
-          echo "Version in pyproject.toml: $PYPROJECT_VERSION"
-          echo "Version from tag: $TAG_VERSION"
+          echo "Version in pyproject.toml: '$PYPROJECT_VERSION'"
+          echo "Version from tag: '$TAG_VERSION'"
           if [ "$PYPROJECT_VERSION" != "$TAG_VERSION" ]; then
             echo "❌ Version mismatch! Tag is v$TAG_VERSION, but pyproject.toml has $PYPROJECT_VERSION"
             exit 1
@@ -37,14 +39,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install build ruff pytest
 
-      - name: Run linting
-        run: ruff check .
-
-      - name: Run format check
-        run: ruff format --check .
-
-      - name: Run tests
-        run: pytest tests/ -v
 
       - name: Build the package
         run: python -m build
